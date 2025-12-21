@@ -27,7 +27,13 @@
     club: Club;
   };
 
-  const bag = ref<Bag>(Object.fromEntries(CLUBS.map(club => [club, null])) as Bag);
+  const savedBag = localStorage.getItem('user-bag');
+  const bag = ref<Bag>(
+    savedBag
+      ? JSON.parse(savedBag)
+      : Object.fromEntries(CLUBS.map(club => [club, null])) as Bag
+  );
+
   const shot = ref<ShotInput>({
     distanceYds: null,
     elevationFt: null,
@@ -67,6 +73,12 @@
     step.value = 'shot';
   }
 
+  function resetBag() {
+    bag.value = Object.fromEntries(CLUBS.map(club => [club, null])) as Bag;
+    localStorage.removeItem('user-bag');
+  }
+
+
   // Dummy logic for shot options:
   watch([bagValid, shotValid], () => {
     if (!bagValid.value || !shotValid.value) {
@@ -81,8 +93,13 @@
   });
 
   watchEffect(() => {
-    console.log("bag:", JSON.stringify(bag.value), "bagValid: ", bagValid.value);
+    const vals = Object.values(bag.value);
+    if (vals.some(v => typeof v === 'number' && v > 0)) {
+      localStorage.setItem('user-bag', JSON.stringify(bag.value));
+    }
   });
+
+
 </script>
 
 <template>
@@ -92,6 +109,7 @@
       :active="step === 'bag'"
       :completed="bagValid"
       @next="nextFromBag"
+      @reset="resetBag"
     />
 
     <ShotSection

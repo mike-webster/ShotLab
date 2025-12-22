@@ -1,18 +1,22 @@
 <script setup lang="ts">
-import SectionCard from '@/ui/SectionCard.vue';
-import { ShotType, Club } from '@/domain/enums';
+  import SectionCard from '@/ui/SectionCard.vue';
+  import { ShotType, Club, CLUB_LABELS } from '@/domain/enums';
 
-type ShotOption = {
-  shotType: ShotType;
-  club: Club;
-  // add more later: setup, metricZones, etc.
-};
+  type ShotOption = {
+    shotType: ShotType;
+    club: Club;
+    // add more later: setup, metricZones, etc.
+  };
 
-const props = defineProps<{
-  options: ShotOption[];
-  active: boolean;
-}>();
-const emit = defineEmits<{ (e: 'back'): void }>();
+  const props = defineProps<{
+    options: ShotOption[];
+    active: boolean;
+  }>();
+  const emit = defineEmits<{ (e: 'back'): void }>();
+
+  function clubLabel(club: Club): string {
+    return CLUB_LABELS[club] ?? club;
+  }
 </script>
 
 <template>
@@ -33,7 +37,22 @@ const emit = defineEmits<{ (e: 'back'): void }>();
             <div class="club">{{ opt.club }}</div>
           </div>
           <div class="meta">
-            <div class="pill">Setup: TBD</div>
+            <div>
+              <div v-for="option in options" :key="option.shotType + option.club">
+                <div v-if="opt.shotType === option.shotType && opt.club === option.club">
+                  <div v-if="option.setup">
+                    <div v-if="option.setup.ballPosition">Ball: {{ option.setup.ballPosition }}</div>
+                    <div v-if="option.setup.stanceWidth">Stance: {{ option.setup.stanceWidth }}</div>
+                    <div v-if="option.setup.handleLean">Shaft Lean: {{  option.setup.handleLean }}</div>
+                    <div v-if="option.setup.weightDistribution">Weight Distro: {{ option.setup.weightDistribution }}</div>
+                    <div v-if="option.setup.faceAngle">Face Angle: {{ option.setup.faceAngle }}</div>
+                    <div v-if="option.setup.notes">Notes: {{ option.setup.notes }}</div>
+                  </div>
+                </div>
+                <!-- <span>{{ option.shotType }} — {{ clubLabel(option.club) }}</span> -->
+                
+              </div>
+            </div>
             <div class="pill">Zones: TBD</div>
           </div>
         </article>
@@ -62,7 +81,7 @@ const emit = defineEmits<{ (e: 'back'): void }>();
   .meta { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
   .pill { border: 1px solid rgba(255,255,255,0.10); border-radius: 999px; padding: 6px 10px; font-size: 12px; opacity: 0.85; }
   .dots { margin-top: 10px; display: flex; gap: 6px; justify-content: center; opacity: 0.45; }
-  .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; color: green; }
   .actions { margin-top: 16px; display: flex; justify-content: flex-end; }
   .inactive { opacity: 0.5; pointer-events: none; }
   .inactive-msg { padding: 16px 0; color: #888; text-align: center; }

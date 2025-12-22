@@ -1,5 +1,7 @@
 import type { Club, Bag, ShotType, ShotInput, ShotOption } from './enums';
 import { SHOT_TYPE_RULES } from './shotTypeRules';
+import { getSetupPreset} from './setupPresets';
+import { adjustSetupPreset } from './adjustSetupPreset';
 
 // Example adjustment multipliers per shot type
 const SHOT_TYPE_DISTANCE_FACTOR: Record<ShotType, number> = {
@@ -94,6 +96,22 @@ export function selectShotOptions(
   // Step 3: Sort by best fit (smallest diff)
   filtered.sort((a, b) => a.diff - b.diff);
 
+
   // Step 4: Return in your ShotOption shape (omit clubCarry, target, diff if you want)
-  return filtered.map(({ shotType, club }) => ({ shotType, club }));
+  return filtered.map(({ shotType, club }) => { 
+    const baseSetup = getSetupPreset(shotType, club);
+    if (baseSetup) {
+      return {
+        shotType,
+        club,
+        setup: adjustSetupPreset(baseSetup, input),
+      }
+    }
+    
+    return {
+      shotType,
+      club
+    }
+   
+  });
 }

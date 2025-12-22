@@ -1,4 +1,5 @@
 import type { Club, ShotType } from './enums';
+import type { SetupPreset } from './setupPresets';
 
 // Bag type: record of club to carry distance
 export type Bag = Record<Club, number | null>;
@@ -16,4 +17,5 @@ export type ShotInput = {
 export type ShotOption = {
   shotType: ShotType;
   club: Club;
+  setup: SetupPreset
 };

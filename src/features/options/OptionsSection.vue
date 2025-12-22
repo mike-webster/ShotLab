@@ -53,17 +53,17 @@ const emit = defineEmits<{ (e: 'back'): void }>();
 </template>
 
 <style scoped>
-.empty { opacity: 0.7; padding: 8px 2px; }
-.carousel { margin-top: 10px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
-.option { flex: 0 0 85%; scroll-snap-align: start; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; }
-.optionHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.shotType { font-weight: 700; }
-.club { font-weight: 700; opacity: 0.9; }
-.meta { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-.pill { border: 1px solid rgba(255,255,255,0.10); border-radius: 999px; padding: 6px 10px; font-size: 12px; opacity: 0.85; }
-.dots { margin-top: 10px; display: flex; gap: 6px; justify-content: center; opacity: 0.45; }
-.dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
-.actions { margin-top: 16px; display: flex; justify-content: flex-end; }
-.inactive { opacity: 0.5; pointer-events: none; }
-.inactive-msg { padding: 16px 0; color: #888; text-align: center; }
+  .empty { opacity: 0.7; padding: 8px 2px; }
+  .carousel { margin-top: 10px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+  .option { flex: 0 0 85%; scroll-snap-align: start; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; max-width:  250px; }
+  .optionHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .shotType { font-weight: 700; }
+  .club { font-weight: 700; opacity: 0.9; }
+  .meta { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { border: 1px solid rgba(255,255,255,0.10); border-radius: 999px; padding: 6px 10px; font-size: 12px; opacity: 0.85; }
+  .dots { margin-top: 10px; display: flex; gap: 6px; justify-content: center; opacity: 0.45; }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+  .actions { margin-top: 16px; display: flex; justify-content: flex-end; }
+  .inactive { opacity: 0.5; pointer-events: none; }
+  .inactive-msg { padding: 16px 0; color: #888; text-align: center; }
 </style>

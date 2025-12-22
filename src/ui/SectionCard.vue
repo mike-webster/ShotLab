@@ -49,6 +49,9 @@ const emit = defineEmits<{
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 12px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-color: #888 #222;
 }
 .header {
   display: flex;

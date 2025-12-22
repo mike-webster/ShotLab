@@ -12,20 +12,8 @@
     FeetPosition, FEET_POSITIONS,
   } from '@/domain/enums';
 
-  type Bag = Record<Club, number | null>;
-  type ShotInput = {
-    distanceYds: number | null;
-    elevationFt: number | null;
-    windMph: number | null;
-    windDir: WindDirection | null;
-    lie: Lie | null;
-    slope: Slope | null;
-    feet: FeetPosition | null;
-  };
-  type ShotOption = {
-    shotType: ShotType;
-    club: Club;
-  };
+import { ShotInput, ShotOption, Bag } from '@/domain/types.vue';
+import { selectShotOptions } from '@/domain/shotTypeEngine';
 
   const savedBag = localStorage.getItem('user-bag');
   const bag = ref<Bag>(
@@ -85,11 +73,9 @@
       options.value = [];
       return;
     }
-    options.value = [
-      { shotType: SHOT_TYPES[0], club: '7i' }, // stock
-      { shotType: SHOT_TYPES[1], club: '6i' }, // club up smooth
-      { shotType: SHOT_TYPES[2], club: '6i' }, // flighted
-    ];
+    options.value = selectShotOptions(
+      bag.value, shot.value, SHOT_TYPES,
+    );
   });
 
   watchEffect(() => {

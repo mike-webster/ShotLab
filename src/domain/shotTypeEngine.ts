@@ -49,7 +49,7 @@ function findBestClub(bag: Bag, target: number, validClubs?: Club[]): Club | nul
   let bestClub: Club | null = null;
   let smallestDiff = Infinity;
   for (const club in bag) {
-    if (validClubs && validClubs.includes(club as Club)) continue;
+    if (validClubs && !validClubs.includes(club as Club)) continue;
     const carry = bag[club as Club];
     if (typeof carry === 'number' && carry > 0) {
       const diff = Math.abs(carry - target);
@@ -73,7 +73,9 @@ export function selectShotOptions(
     .map((shotType) => {
       const target = adjustedCarryTarget(input, shotType);
       if (!target) return null;
-      const club = findBestClub(bag, target);
+      const rule = SHOT_TYPE_RULES[shotType];
+      const validClubs = Array.isArray(rule.validClubs) ? rule.validClubs : undefined;
+      const club = findBestClub(bag, target, validClubs);
       if (!club) return null;
       const clubCarry = bag[club];
       return {
